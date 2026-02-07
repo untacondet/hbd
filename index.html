@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Happy 17th Birthday Tyas</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff9800, #ffcc80, #fff3e0);
+    overflow-x: hidden;
+}
+
+.card {
+    margin: 80px auto;
+    background: rgba(255,255,255,0.93);
+    padding: 40px;
+    border-radius: 25px;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+h1 { color: #ff6f00; }
+h2 { color: #fb8c00; margin-bottom: 20px; }
+
+p {
+    color: #444;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+button {
+    background: linear-gradient(135deg, #ff6f00, #ffa726);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover { transform: scale(1.05); }
+
+.from {
+    margin-top: 50px;
+    font-size: 18px;
+    color: #ff6f00;
+    opacity: 0;
+    transition: 1s;
+}
+
+.from.show { opacity: 1; }
+
+/* LOVE JATUH */
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear forwards;
+    z-index: 999;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <h1>Happy 17th Birthday 🎉</h1>
+    <h2>Tyas 🧡</h2>
+
+    <p>
+        Selamat ulang tahun ke-17 yaa 🤍  
+        Semoga semua hal baik selalu  
+        dateng ke hidup kamu satu per satu.
+        <br><br>
+        Terima kasih udah jadi kamu,
+        dan udah nemenin hari-hari aku
+        sejauh ini 🫶
+        <br><br>
+        Scroll sampe bawah yaa 🤭
+    </p>
+
+    <div class="from" id="fromText">
+         <b>Mantan Kandung</b> 🧡
+    </div>
+</div>
+
+<script>
+function playMusic() {
+    document.getElementById("bgMusic").play();
+}
+
+/* LOVE JATUH 2 WARNA */
+const heartColors = ["🧡", "💗"];
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = heartColors[Math.floor(Math.random() * heartColors.length)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (16 + Math.random() * 14) + "px";
+    heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}
+
+setInterval(createHeart, 250);
+
+/* NAMA MUNCUL SETELAH SCROLL */
+window.addEventListener("scroll", () => {
+    const card = document.getElementById("card");
+    const fromText = document.getElementById("fromText");
+
+    if (window.scrollY + window.innerHeight >= card.offsetTop + card.offsetHeight) {
+        fromText.classList.add("show");
+    }
+});
+</script>
+
+</body>
+</html>
